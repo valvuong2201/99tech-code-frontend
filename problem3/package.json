@@ -1,0 +1,17 @@
+{
+  "name": "problem3-messy-react",
+  "version": "1.0.0",
+  "private": true,
+  "description": "99Tech Code Challenge — Problem 3: Messy React",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
+  },
+  "dependencies": {
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "typescript": "^5.5.3"
+  }
+}

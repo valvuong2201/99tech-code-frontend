@@ -1,0 +1,11 @@
+{
+  "name": "problem1-three-ways-to-sum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "99Tech Code Challenge — Problem 1: Three ways to sum to n (JavaScript)",
+  "main": "src/sum-to-n.js",
+  "scripts": {
+    "test": "node --test src/",
+    "bench": "node src/bench.js"
+  }
+}
