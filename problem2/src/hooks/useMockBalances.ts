@@ -2,16 +2,14 @@ import { useMemo } from 'react';
 import type { Token } from '../types';
 
 /**
- * Deterministic pretend wallet.
+ * Pretend wallet. There is no wallet connection in this exercise, but without
+ * balances the form cannot demonstrate its most important validation rule or
+ * the MAX button.
  *
- * There is no wallet connection in this exercise, but a swap form without
- * balances cannot demonstrate its most important validation rule ("you do not
- * have that much") or a MAX button. Balances are derived from the ticker via a
- * hash so they are stable across reloads — a random balance that changes on
- * every render would make the form impossible to reason about.
- *
- * Roughly $200–$12,000 worth of each token, so the numbers look plausible for
- * both WBTC and SWTH rather than everything landing on "1.0".
+ * Derived from a hash of the ticker so balances stay stable across reloads —
+ * a value that changed every render would make the form impossible to reason
+ * about. Sized to roughly $200-$12,000 so the numbers look plausible for both
+ * WBTC and SWTH.
  */
 export function useMockBalances(tokens: readonly Token[]): Record<string, number> {
   return useMemo(() => {
@@ -24,7 +22,7 @@ export function useMockBalances(tokens: readonly Token[]): Record<string, number
   }, [tokens]);
 }
 
-/** FNV-1a: small, stable, and good enough to spread tickers across the range. */
+/** FNV-1a: small, stable, and spreads tickers well enough across the range. */
 function hash(value: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < value.length; i += 1) {

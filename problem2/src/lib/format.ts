@@ -1,21 +1,14 @@
 /**
- * Display helpers.
- *
- * All of these are for *rendering only*. Amounts are kept as `number` for
- * arithmetic and only stringified at the edge — the formatted value is never
- * parsed back and re-used in a calculation.
- *
- * (A production swap would hold amounts as integer base units or decimals
- * rather than floats; see README for why that is out of scope here.)
+ * Rendering only. Formatted values are never parsed back into arithmetic.
  */
 
-/** Significant-figure formatting for token amounts, which span many magnitudes. */
+/** Token amounts span many magnitudes, so decimals scale with the value. */
 export function formatAmount(value: number): string {
   if (!Number.isFinite(value)) return '—';
   if (value === 0) return '0';
 
   const abs = Math.abs(value);
-  // A dust amount would otherwise render as a misleading "0".
+  // Dust would otherwise render as a misleading "0".
   if (abs < 0.000001) return '<0.000001';
 
   const decimals = abs >= 1000 ? 2 : abs >= 1 ? 4 : 6;

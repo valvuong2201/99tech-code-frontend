@@ -8,10 +8,8 @@ type State =
   | { status: 'error'; message: string };
 
 /**
- * Loads the token list once on mount.
- *
- * Aborts on unmount so a slow response cannot set state on a dead component,
- * and so React 18's StrictMode double-effect does not leave a request dangling.
+ * Loads the token list once on mount. Aborts on unmount so a slow response
+ * cannot set state on a dead component.
  */
 export function useTokens(): State & { reload: () => void } {
   const [state, setState] = useState<State>({ status: 'loading' });

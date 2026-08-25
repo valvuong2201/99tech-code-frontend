@@ -7,12 +7,9 @@ interface Props {
 }
 
 /**
- * Token icon with a monogram fallback.
- *
  * Every currently-priced ticker resolves to a real icon, but the feed is live
- * and can add tokens the icon repository has never heard of. A broken image
- * would be a visible defect, so an unresolvable icon degrades to a coloured
- * monogram instead.
+ * and can add ones the icon repo has never seen, so a failed load degrades to
+ * a coloured monogram rather than a broken image.
  */
 export function TokenIcon({ token, size = 28 }: Props) {
   const [failed, setFailed] = useState(false);

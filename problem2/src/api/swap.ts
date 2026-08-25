@@ -1,16 +1,12 @@
 import type { Token } from '../types';
 
 /**
- * Mock swap backend.
+ * Mock swap backend. Kept behind the same async, cancellable, can-reject
+ * interface a real endpoint would have, so swapping in a real fetch is a
+ * change to this file only.
  *
- * The brief explicitly permits simulating the backend, so this resolves after
- * a delay instead of hitting a service. It is kept behind the same async,
- * cancellable, can-reject interface a real endpoint would have, so swapping in
- * a real `fetch` is a change to this file only.
- *
- * It fails occasionally on purpose: a submit button that can only ever succeed
- * leaves the error path untested and unseen, and a swap form that cannot show
- * a failed transaction is not finished.
+ * Fails occasionally on purpose — a submit path that can only succeed leaves
+ * the error state unbuilt and unseen.
  */
 
 const LATENCY_MS = 1400;

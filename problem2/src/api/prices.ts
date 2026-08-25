@@ -3,12 +3,7 @@ import { toTokenList } from '../lib/tokens';
 
 export const PRICES_URL = 'https://interview.switcheo.com/prices.json';
 
-/**
- * Fetches the live price feed and normalises it into a token list.
- *
- * The feed is a real endpoint, so this is the one genuinely networked part of
- * the app; everything downstream of it is deterministic.
- */
+/** The one genuinely networked part of the app. */
 export async function fetchTokens(signal?: AbortSignal): Promise<Token[]> {
   const response = await fetch(PRICES_URL, { signal });
 

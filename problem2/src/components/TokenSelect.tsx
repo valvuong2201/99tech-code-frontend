@@ -15,10 +15,8 @@ interface Props {
 }
 
 /**
- * Token picker: a button that opens a searchable dialog.
- *
- * Uses a native `<dialog>` so focus trapping, Escape-to-close and the backdrop
- * come from the platform rather than from hand-rolled keyboard handling.
+ * Native <dialog> so focus trapping and the backdrop come from the platform
+ * rather than hand-rolled keyboard handling.
  */
 export function TokenSelect({
   tokens,
@@ -102,10 +100,9 @@ export function TokenSelect({
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           onKeyDown={(event) => {
-            // `type="search"` natively consumes Escape to clear the field and
-            // stops it propagating, so the dialog never receives `cancel` while
-            // this input has focus — leaving the modal unclosable by keyboard.
-            // Escape must always dismiss a modal, so handle it explicitly.
+            // type="search" consumes Escape to clear itself and stops it
+            // propagating, so the dialog never sees `cancel` while this input
+            // has focus — leaving the modal unclosable by keyboard.
             if (event.key === 'Escape') {
               event.preventDefault();
               setOpen(false);
